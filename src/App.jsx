@@ -5,6 +5,7 @@ import PhysicsControls from './components/PhysicsControls';
 import BadgeEditorModal from './components/BadgeEditorModal';
 import ProjectShowcaseVideo from './components/ProjectShowcaseVideo';
 import ProjectGalleryMenu from './components/ProjectGalleryMenu';
+import MobileMenu from './components/MobileMenu';
 import gmailIcon from './assets/social/gmail.png';
 import linkedinIcon from './assets/social/linkedin.png';
 import githubIcon from './assets/social/github.png';
@@ -224,6 +225,13 @@ export default function App() {
     <>
       <div className={`intro-shell theme-${studioTheme}`}>
         <div className={`app-canvas theme-${studioTheme} ${isRevealed ? 'is-revealed' : ''}`}>
+      {/* Mobile Menu (shown only on tablets/mobile) */}
+      <MobileMenu
+        activePreset={activePreset}
+        onSelectPreset={handleSelectPreset}
+        isMobileView={dimensions.width <= 1024}
+      />
+
       {/* Top Extruded Aluminum Ceiling Rail & Mounts */}
       <TopRail anchors={anchors.map((a) => a.x)} />
 
@@ -446,17 +454,18 @@ export default function App() {
         {anchors.map((anchor) => {
           const badgeConfig = badgesData[anchor.id] || badgesData.speaker;
           return (
-            <HangingBadge
-              key={anchor.id}
-              badge={badgeConfig}
-              anchorX={anchor.x}
-              anchorY={24}
-              cardWidth={dimensions.width < 500 ? 210 : 234}
-              cardHeight={dimensions.width < 500 ? 335 : 368}
-              physicsParams={physicsParams}
-              isFlipped={isFlipped}
-              onToggleFlip={() => setIsFlipped((prev) => !prev)}
-            />
+            <div key={anchor.id} className="hanging-badge-wrapper">
+              <HangingBadge
+                badge={badgeConfig}
+                anchorX={anchor.x}
+                anchorY={24}
+                cardWidth={dimensions.width <= 430 ? 210 : 234}
+                cardHeight={dimensions.width <= 430 ? 335 : 368}
+                physicsParams={physicsParams}
+                isFlipped={isFlipped}
+                onToggleFlip={() => setIsFlipped((prev) => !prev)}
+              />
+            </div>
           );
         })}
       </main>
@@ -473,6 +482,7 @@ export default function App() {
         onToggleFlip={() => setIsFlipped((prev) => !prev)}
         isFlipped={isFlipped}
         onOpenEditor={() => setIsEditorOpen(true)}
+        isMobileView={dimensions.width <= 1024}
       />
 
       {/* Customization Modal */}

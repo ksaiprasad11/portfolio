@@ -2,9 +2,9 @@ import { useState, useEffect, useCallback } from 'react';
 import { Menu, X, ChevronLeft, ChevronRight } from 'lucide-react';
 
 /**
- * ProjectGalleryMenu renders a compact hamburger trigger that expands on hover
- * into a blurred glassmorphic grid of project screenshots, and supports clicking
- * any screenshot to enlarge it into a 60% viewport lightbox with prev/next navigation.
+ * ProjectGalleryMenu renders a compact hamburger trigger that opens on hover (desktop > 1024px)
+ * or click-to-open / click-to-close (mobile <= 1024px) into a blurred glassmorphic grid
+ * of project screenshots, with a lightbox and prev/next navigation.
  */
 export default function ProjectGalleryMenu({ images = [] }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -37,22 +37,30 @@ export default function ProjectGalleryMenu({ images = [] }) {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [selectedIndex, handlePrev, handleNext]);
 
+  const isDesktopHover = () =>
+    typeof window !== 'undefined' && window.innerWidth > 1024;
+
   const selectedImage = selectedIndex !== null ? images[selectedIndex] : null;
 
   return (
     <>
       <div
         className={`project-gallery-wrap ${isOpen ? 'is-open' : ''}`}
-        onMouseEnter={() => setIsOpen(true)}
-        onMouseLeave={() => setIsOpen(false)}
+        onMouseEnter={() => {
+          if (isDesktopHover()) setIsOpen(true);
+        }}
+        onMouseLeave={() => {
+          if (isDesktopHover()) setIsOpen(false);
+        }}
       >
         <button
           type="button"
           className="project-gallery-trigger"
+          onClick={() => setIsOpen((prev) => !prev)}
           aria-label="Project screenshots menu"
           aria-expanded={isOpen}
         >
-          <Menu size={18} />
+          {isOpen ? <X size={18} /> : <Menu size={18} />}
         </button>
 
         <div className="project-gallery-panel" aria-hidden={!isOpen}>
