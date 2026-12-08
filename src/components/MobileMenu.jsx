@@ -1,12 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 
-const MENU_ITEMS = [
-  { id: 'speaker', label: 'About Me' },
+const PROJECT_ITEMS = [
   { id: 'vip', label: 'Return Manager' },
   { id: 'cyber', label: 'Valkey' },
   { id: 'titanium', label: 'AI Scholarship Agent' },
 ];
+
+const ALL_ITEMS = [{ id: 'speaker', label: 'About Me' }, ...PROJECT_ITEMS];
 
 export default function MobileMenu({ activePreset, onSelectPreset, isMobileView }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -28,7 +29,7 @@ export default function MobileMenu({ activePreset, onSelectPreset, isMobileView 
 
   if (!isMobileView) return null;
 
-  const activeItem = MENU_ITEMS.find((item) => item.id === activePreset) || MENU_ITEMS[0];
+  const activeItem = ALL_ITEMS.find((item) => item.id === activePreset) || ALL_ITEMS[0];
 
   const handleSelectItem = (presetId) => {
     onSelectPreset(presetId);
@@ -83,7 +84,23 @@ export default function MobileMenu({ activePreset, onSelectPreset, isMobileView 
           </div>
 
           <ul className="mobile-menu-list">
-            {MENU_ITEMS.map((item) => (
+            <li>
+              <button
+                type="button"
+                className={`mobile-menu-item ${
+                  activePreset === 'speaker' ? 'active' : ''
+                }`}
+                onClick={() => handleSelectItem('speaker')}
+              >
+                <span>About Me</span>
+              </button>
+            </li>
+
+            <li className="mobile-menu-subheading" aria-hidden="true">
+              Projects
+            </li>
+
+            {PROJECT_ITEMS.map((item) => (
               <li key={item.id}>
                 <button
                   type="button"
