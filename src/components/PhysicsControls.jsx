@@ -23,7 +23,6 @@ export default function PhysicsControls({
   onToggleFlip,
   isFlipped,
   onOpenEditor,
-  isMobileView = false,
 }) {
   const [muted, setMutedState] = useState(isSoundMuted());
   const [showSliders, setShowSliders] = useState(false);
@@ -62,64 +61,60 @@ export default function PhysicsControls({
     <aside ref={controlsRef} className="physics-controls-bar" aria-label="Interactive Controls">
       {/* 1. Main Action Floating Pill */}
       <div className="controls-main-pill">
-        {!isMobileView && (
-          <>
-            {/* Preset Selector */}
-            <div className="pill-group presets-group">
-              {presets.map((p) => (
-                <button
-                  key={p.id}
-                  className={`preset-btn ${activePreset === p.id ? 'active' : ''}`}
-                  onClick={() => onSelectPreset(p.id)}
-                  title={`Switch to ${p.label}`}
-                >
-                  <span className="preset-name">{p.label}</span>
-                </button>
-              ))}
-            </div>
-
-            <div className="pill-divider" />
-
-            {/* Projects Hover Bar (3 separate ID cards) */}
-            <div
-              className="projects-hover-wrap"
-              onMouseEnter={() => setShowProjects(true)}
-              onMouseLeave={() => setShowProjects(false)}
+        {/* Preset Selector */}
+        <div className="pill-group presets-group">
+          {presets.map((p) => (
+            <button
+              key={p.id}
+              className={`preset-btn ${activePreset === p.id ? 'active' : ''}`}
+              onClick={() => onSelectPreset(p.id)}
+              title={`Switch to ${p.label}`}
             >
-              <button
-                type="button"
-                className={`pill-action-btn ${projectCards.some((c) => c.id === activePreset) ? 'active' : ''}`}
-                title="Select a project ID card"
-              >
-                <Layers size={17} />
-                <span className="btn-label">Projects</span>
-              </button>
+              <span className="preset-name">{p.label}</span>
+            </button>
+          ))}
+        </div>
 
-              <div
-                className={`projects-hover-bar ${showProjects ? 'open' : ''}`}
-                role="menu"
-                aria-label="Project ID Cards"
-                aria-hidden={!showProjects}
-              >
-                {projectCards.map((card, index) => (
-                  <React.Fragment key={card.id}>
-                    <button
-                      type="button"
-                      className={`preset-btn ${activePreset === card.id ? 'active' : ''}`}
-                      onClick={() => {
-                        onSelectPreset(card.id);
-                        setShowProjects(false);
-                      }}
-                    >
-                      <span className="preset-name">{card.label}</span>
-                    </button>
-                    {index < projectCards.length - 1 && <div className="projects-divider" />}
-                  </React.Fragment>
-                ))}
-              </div>
-            </div>
-          </>
-        )}
+        <div className="pill-divider" />
+
+        {/* Projects Hover Bar (3 separate ID cards) */}
+        <div
+          className="projects-hover-wrap"
+          onMouseEnter={() => setShowProjects(true)}
+          onMouseLeave={() => setShowProjects(false)}
+        >
+          <button
+            type="button"
+            className={`pill-action-btn ${projectCards.some((c) => c.id === activePreset) ? 'active' : ''}`}
+            title="Select a project ID card"
+          >
+            <Layers size={17} />
+            <span className="btn-label">Projects</span>
+          </button>
+
+          <div
+            className={`projects-hover-bar ${showProjects ? 'open' : ''}`}
+            role="menu"
+            aria-label="Project ID Cards"
+            aria-hidden={!showProjects}
+          >
+            {projectCards.map((card, index) => (
+              <React.Fragment key={card.id}>
+                <button
+                  type="button"
+                  className={`preset-btn ${activePreset === card.id ? 'active' : ''}`}
+                  onClick={() => {
+                    onSelectPreset(card.id);
+                    setShowProjects(false);
+                  }}
+                >
+                  <span className="preset-name">{card.label}</span>
+                </button>
+                {index < projectCards.length - 1 && <div className="projects-divider" />}
+              </React.Fragment>
+            ))}
+          </div>
+        </div>
 
         {/* Flip 3D Card Button */}
         <button

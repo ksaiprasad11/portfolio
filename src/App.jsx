@@ -459,8 +459,8 @@ export default function App() {
                 badge={badgeConfig}
                 anchorX={anchor.x}
                 anchorY={24}
-                cardWidth={dimensions.width <= 430 ? 210 : 234}
-                cardHeight={dimensions.width <= 430 ? 335 : 368}
+                cardWidth={dimensions.width < 500 ? 210 : 234}
+                cardHeight={dimensions.width < 500 ? 335 : 368}
                 physicsParams={physicsParams}
                 isFlipped={isFlipped}
                 onToggleFlip={() => setIsFlipped((prev) => !prev)}
@@ -482,7 +482,6 @@ export default function App() {
         onToggleFlip={() => setIsFlipped((prev) => !prev)}
         isFlipped={isFlipped}
         onOpenEditor={() => setIsEditorOpen(true)}
-        isMobileView={dimensions.width <= 1024}
       />
 
       {/* Customization Modal */}

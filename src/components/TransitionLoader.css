@@ -1,0 +1,30 @@
+.transition-loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 9999;
+  pointer-events: all;
+  overflow: hidden;
+}
+
+.transition-circle-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #0a0b0d;
+  clip-path: circle(150% at 50% 50%);
+  transition: clip-path 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.transition-loader:not(.is-closing) .transition-circle-mask {
+  clip-path: circle(0% at 50% 50%);
+}
+
+.transition-loader.is-closing .transition-circle-mask {
+  clip-path: circle(150% at 50% 50%);
+  transition: clip-path 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
